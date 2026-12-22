@@ -12,6 +12,12 @@ export default function TodoApp() {
     function addTodo() {
         setTodos([...todos, newTodo]);
     }
+    function deleteTodo(index) {
+        // 
+        setTodos((tod)=>{
+            return tod.filter((e, i) => i !== index)
+        })
+    }
 
     return (
         <div className="todo-container">
@@ -32,9 +38,13 @@ export default function TodoApp() {
             </div>
 
             <ul className="tasks">
+
                 {todos.map((e, index) => (
-                    <li key={index}>{e}</li>
+                    <li key={index}>{e}   <button onClick={() => deleteTodo(index)}>
+                    Delete
+                </button></li>
                 ))}
+              
             </ul>
 
             <p className="task-count">
